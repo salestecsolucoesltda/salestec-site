@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salestec | Soluções em TI</title>
+<meta name="description" content="Salestec — soluções em TI: suporte técnico, infraestrutura, redes, nuvem, Microsoft 365, segurança da informação e desenvolvimento.">
+<meta property="og:title" content="Salestec | Soluções em TI">
+<meta property="og:description" content="Tecnologia que conecta e faz sua empresa crescer.">
+<meta property="og:image" content="assets/logo.png">
+<meta name="theme-color" content="#07080d">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080d; --bg2:#0c0e16; --card:#10131d; --line:#1d2233;
+  --text:#e9ecf5; --muted:#9aa3ba;
+  --blue:#1f8fc4; --cyan:#35b6e8; --indigo:#4146a8; --violet:#5b4fd6;
+  --grad:linear-gradient(100deg,var(--cyan),var(--blue) 40%,var(--indigo) 75%,var(--violet));
+  --radius:18px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ph{border-bottom:1px dashed var(--cyan);color:#cfe9f7}
+
+/* NAV */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(7,8,13,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif;letter-spacing:.04em}
+.brand img{height:34px;width:auto}
+.nav ul{display:flex;gap:6px;list-style:none}
+.nav ul a{padding:8px 14px;border-radius:999px;color:var(--muted);font-weight:500;font-size:15px;transition:color .2s,background .2s}
+.nav ul a:hover,.nav ul a.active{color:var(--text);background:rgba(53,182,232,.09)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 30px -8px rgba(53,140,232,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px -8px rgba(80,110,232,.75)}
+.btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--blue);background:rgba(31,143,196,.08)}
+.nav .btn{padding:10px 20px}
+.menu-toggle{display:none;background:none;border:0;color:var(--text);cursor:pointer;padding:8px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 45%,rgba(65,70,168,.22),transparent 70%),radial-gradient(ellipse 50% 40% at 20% 70%,rgba(31,143,196,.16),transparent 70%),linear-gradient(transparent 70%,var(--bg));pointer-events:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);background:rgba(16,19,29,.6);margin-bottom:24px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:700;margin-bottom:22px}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:560px;margin-bottom:34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-logo{position:relative;justify-self:center}
+.hero-logo img{width:min(440px,90%);margin:auto;filter:drop-shadow(0 20px 60px rgba(53,120,232,.35));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.stats{display:flex;gap:40px;margin-top:52px;flex-wrap:wrap}
+.stats b{display:block;font:700 28px "Space Grotesk",sans-serif}
+.stats span{font-size:14px;color:var(--muted)}
+
+/* SECTIONS */
+section{padding:110px 0;position:relative}
+.sec-head{max-width:640px;margin-bottom:56px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.tag{font:600 13px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px;display:block}
+.sec-head h2{font-size:clamp(32px,4vw,46px);margin-bottom:16px}
+.sec-head p{color:var(--muted);font-size:17px}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+
+/* SOLUÇÕES */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:transform .3s,border-color .3s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-6px)}
+.card:hover::before{opacity:1}
+.icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(53,182,232,.16),rgba(91,79,214,.16));margin-bottom:22px}
+.icon svg{width:26px;height:26px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:21px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+
+/* HISTÓRIA */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.story-text p{color:var(--muted);margin-bottom:18px;font-size:16.5px}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.values div{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:15px}
+.values b{display:block;font-family:"Space Grotesk",sans-serif;font-size:16px;margin-bottom:2px}
+.values span{color:var(--muted);font-size:14px}
+.timeline{position:relative;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cyan),var(--violet))}
+.tl-item{position:relative;padding-bottom:34px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-32px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:3px solid var(--cyan);box-shadow:0 0 14px rgba(53,182,232,.5)}
+.tl-item .yr{font:700 14px "Space Grotesk",sans-serif;color:var(--cyan);letter-spacing:.06em}
+.tl-item h3{font-size:19px;margin:4px 0 6px}
+.tl-item p{color:var(--muted);font-size:15px}
+
+/* PORTFÓLIO */
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:40px}
+.filters button{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:9px 18px;border-radius:999px;font:500 14px Inter;cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{color:#fff;border-color:var(--blue);background:rgba(31,143,196,.14)}
+.project{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s,opacity .3s}
+.project:hover{transform:translateY(-6px);border-color:#2b3350}
+.project.hide{display:none}
+.thumb{aspect-ratio:16/10;position:relative;overflow:hidden;display:grid;place-items:center}
+.thumb svg{width:64px;height:64px;stroke:rgba(255,255,255,.9);fill:none;stroke-width:1.5;position:relative;z-index:1}
+.thumb::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:18px 18px;opacity:.5}
+.t1{background:linear-gradient(135deg,#0f4c75,#1f8fc4)}
+.t2{background:linear-gradient(135deg,#2b2f7a,#5b4fd6)}
+.t3{background:linear-gradient(135deg,#123a5c,#4146a8)}
+.t4{background:linear-gradient(135deg,#1a6a8f,#35b6e8)}
+.t5{background:linear-gradient(135deg,#252a66,#1f8fc4)}
+.t6{background:linear-gradient(135deg,#3a2f8f,#35b6e8)}
+.project-body{padding:24px}
+.chip{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.project h3{font-size:19px;margin-bottom:8px}
+.project p{color:var(--muted);font-size:14.5px}
+
+/* CONTATO */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+.info-list{display:grid;gap:16px;margin-top:8px}
+.info{display:flex;gap:16px;align-items:center;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:border-color .2s}
+.info:hover{border-color:var(--blue)}
+.info .icon{margin:0;width:46px;height:46px;flex:none}
+.info small{display:block;color:var(--muted);font-size:13px}
+.info b{font-weight:600;font-size:16px;word-break:break-word}
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:7px;color:#cdd3e3}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--text);font:400 15px Inter;margin-bottom:18px;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,143,196,.18)}
+textarea{min-height:130px;resize:vertical}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap}
+.form-note{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:48px 0 32px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot img{height:70px;width:auto}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+.foot nav a{color:var(--muted);font-size:14px}
+.foot nav a:hover{color:var(--text)}
+.copy{margin-top:28px;color:#6b7390;font-size:13px;text-align:center}
+
+/* WhatsApp flutuante */
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(37,211,102,.55);transition:transform .2s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px;fill:#fff}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero-grid,.story,.contact{grid-template-columns:1fr}
+  .hero-logo{order:-1}.hero-logo img{width:min(300px,70%)}
+  .grid3{grid-template-columns:1fr 1fr}
+  .nav ul,.nav .btn{display:none}
+  .menu-toggle{display:block}
+  .nav ul.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(7,8,13,.97);padding:16px 24px 24px;border-bottom:1px solid var(--line)}
+  .nav ul.open a{display:block;padding:12px 14px}
+}
+@media (max-width:620px){
+  section{padding:80px 0}
+  .grid3,.row,.values{grid-template-columns:1fr}
+  .stats{gap:28px}
+  form{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#inicio" class="brand"><img src="assets/simbolo.png" alt=""><span class="grad-text">SALESTEC</span></a>
+    <ul id="menu">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#solucoes">Soluções</a></li>
+      <li><a href="#historia">História</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a href="#contato" class="btn btn-primary">Fale conosco</a>
+    <button class="menu-toggle" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- INÍCIO -->
+<section class="hero" id="inicio">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><i></i>Soluções em TI para empresas</span>
+      <h1>Tecnologia que <span class="grad-text">conecta</span> e faz sua empresa crescer.</h1>
+      <p class="lead">Suporte, infraestrutura, nuvem e segurança, tudo em um só parceiro. A Salestec cuida da sua TI para você focar no que importa: o seu negócio.</p>
+      <div class="cta">
+        <a href="#contato" class="btn btn-primary">Solicitar orçamento
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#solucoes" class="btn btn-ghost">Conhecer soluções</a>
+      </div>
+      <div class="stats">
+        <div><b class="grad-text"><span class="ph">+00</span></b><span>anos de experiência</span></div>
+        <div><b class="grad-text"><span class="ph">+000</span></b><span>clientes atendidos</span></div>
+        <div><b class="grad-text">24/7</b><span>monitoramento</span></div>
+      </div>
+    </div>
+    <div class="hero-logo"><img src="assets/logo.png" alt="Salestec — Soluções em TI"></div>
+  </div>
+</section>
+
+<!-- SOLUÇÕES -->
+<section id="solucoes" class="alt">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="tag">Soluções</span>
+      <h2>Tudo o que sua empresa precisa em <span class="grad-text">tecnologia</span></h2>
+      <p>Do computador da recepção ao servidor na nuvem: planejamos, implantamos e mantemos sua estrutura funcionando.</p>
+    </div>
+    <div class="grid3">
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></div>
+        <h3>Suporte técnico</h3><p>Atendimento remoto e presencial, manutenção preventiva e corretiva de computadores, notebooks e impressoras.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></div>
+        <h3>Infraestrutura e servidores</h3><p>Projeto, instalação e administração de servidores, backup e virtualização, com estabilidade e desempenho.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5l5.5 5.5"/></svg></div>
+        <h3>Redes e Wi-Fi</h3><p>Cabeamento estruturado, redes corporativas e Wi-Fi de alta performance, com cobertura total do seu espaço.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6 19z"/></svg></div>
+        <h3>Nuvem e Microsoft 365</h3><p>Migração e gestão de e-mail corporativo, Teams, OneDrive e SharePoint. Sua equipe conectada de qualquer lugar.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Segurança da informação</h3><p>Firewall, antivírus gerenciado, políticas de acesso e boas práticas para proteger os dados da sua empresa.</p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div>
+        <h3>Sites e sistemas</h3><p>Desenvolvimento de sites, sistemas sob medida e automações que otimizam os processos do seu negócio.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTÓRIA -->
+<section id="historia">
+  <div class="wrap story">
+    <div class="story-text reveal">
+      <span class="tag">Nossa história</span>
+      <h2 style="font-size:clamp(32px,4vw,46px);margin-bottom:22px">Movidos por <span class="grad-text">tecnologia</span> e por pessoas</h2>
+      <p>A Salestec nasceu em <span class="ph">[ano]</span>, em <span class="ph">[cidade/UF]</span>, com um propósito simples: levar tecnologia de qualidade para empresas que querem crescer, sem complicação.</p>
+      <p>Hoje oferecemos soluções completas em TI, da infraestrutura ao suporte do dia a dia, sempre com atendimento próximo e transparente. <span class="ph">[Conte aqui um pouco mais da trajetória da empresa e do fundador.]</span></p>
+      <div class="values">
+        <div><b>Missão</b><span>Simplificar a tecnologia para nossos clientes.</span></div>
+        <div><b>Visão</b><span>Ser referência em soluções de TI na região.</span></div>
+        <div><b>Compromisso</b><span>Atendimento ágil e transparente.</span></div>
+        <div><b>Inovação</b><span>Sempre atualizados com o que há de novo.</span></div>
+      </div>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item"><span class="yr ph">[ANO]</span><h3>Fundação</h3><p>Início das atividades com foco em suporte técnico e manutenção.</p></div>
+      <div class="tl-item"><span class="yr ph">[ANO]</span><h3>Expansão dos serviços</h3><p>Chegada de infraestrutura, redes e servidores ao portfólio.</p></div>
+      <div class="tl-item"><span class="yr ph">[ANO]</span><h3>Nuvem e segurança</h3><p>Soluções em Microsoft 365, nuvem e segurança da informação.</p></div>
+      <div class="tl-item"><span class="yr">Hoje</span><h3>Parceiro completo em TI</h3><p>Atendendo empresas de diversos segmentos com soluções sob medida.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section id="portfolio" class="alt">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="tag">Portfólio</span>
+      <h2>Projetos que <span class="grad-text">entregamos</span></h2>
+      <p>Alguns trabalhos realizados para nossos clientes.</p>
+    </div>
+    <div class="filters reveal">
+      <button class="on" data-f="all">Todos</button>
+      <button data-f="infra">Infraestrutura</button>
+      <button data-f="cloud">Nuvem</button>
+      <button data-f="dev">Desenvolvimento</button>
+    </div>
+    <div class="grid3" id="projects">
+      <article class="project reveal" data-c="infra"><div class="thumb t1"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5l5.5 5.5"/></svg></div>
+        <div class="project-body"><span class="chip">Infraestrutura</span><h3 class="ph">[Nome do projeto]</h3><p>Reestruturação completa da rede e do Wi-Fi para <span class="ph">[cliente]</span>.</p></div></article>
+      <article class="project reveal" data-c="cloud"><div class="thumb t2"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6 19z"/></svg></div>
+        <div class="project-body"><span class="chip">Nuvem</span><h3 class="ph">[Nome do projeto]</h3><p>Migração de e-mail e arquivos para o Microsoft 365 de <span class="ph">[cliente]</span>.</p></div></article>
+      <article class="project reveal" data-c="infra"><div class="thumb t3"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/></svg></div>
+        <div class="project-body"><span class="chip">Infraestrutura</span><h3 class="ph">[Nome do projeto]</h3><p>Implantação de servidor e rotina de backup automatizada.</p></div></article>
+      <article class="project reveal" data-c="dev"><div class="thumb t4"><svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div>
+        <div class="project-body"><span class="chip">Desenvolvimento</span><h3 class="ph">[Nome do projeto]</h3><p>Site institucional responsivo para <span class="ph">[cliente]</span>.</p></div></article>
+      <article class="project reveal" data-c="cloud"><div class="thumb t5"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div class="project-body"><span class="chip">Segurança</span><h3 class="ph">[Nome do projeto]</h3><p>Implantação de firewall e políticas de segurança.</p></div></article>
+      <article class="project reveal" data-c="dev"><div class="thumb t6"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3"/></svg></div>
+        <div class="project-body"><span class="chip">Desenvolvimento</span><h3 class="ph">[Nome do projeto]</h3><p>Sistema sob medida para gestão de <span class="ph">[processo]</span>.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="wrap contact">
+    <div class="reveal">
+      <div class="sec-head" style="margin-bottom:30px">
+        <span class="tag">Contato</span>
+        <h2>Vamos <span class="grad-text">conversar?</span></h2>
+        <p>Conte o que sua empresa precisa. Respondemos rápido e sem compromisso.</p>
+      </div>
+      <div class="info-list">
+        <a class="info" id="waInfo" href="#" target="_blank" rel="noopener"><div class="icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
+          <div><small>WhatsApp</small><b class="ph" id="waText">(00) 00000-0000</b></div></a>
+        <a class="info" id="mailInfo" href="#"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+          <div><small>E-mail</small><b id="mailText">contato@salestec.info</b></div></a>
+        <div class="info"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><small>Atendimento</small><b class="ph">[Cidade/UF] · Seg a Sex, 8h às 18h</b></div></div>
+      </div>
+    </div>
+    <form id="form" class="reveal" novalidate>
+      <div class="row">
+        <div><label for="nome">Nome</label><input id="nome" required placeholder="Seu nome"></div>
+        <div><label for="empresa">Empresa</label><input id="empresa" placeholder="Nome da empresa"></div>
+      </div>
+      <div class="row">
+        <div><label for="tel">Telefone</label><input id="tel" type="tel" placeholder="(00) 00000-0000"></div>
+        <div><label for="servico">Interesse</label>
+          <select id="servico">
+            <option>Suporte técnico</option><option>Infraestrutura e servidores</option><option>Redes e Wi-Fi</option>
+            <option>Nuvem e Microsoft 365</option><option>Segurança da informação</option><option>Sites e sistemas</option><option>Outro</option>
+          </select></div>
+      </div>
+      <label for="msg">Mensagem</label>
+      <textarea id="msg" placeholder="Como podemos ajudar?"></textarea>
+      <div class="form-actions">
+        <a class="btn btn-primary" id="sendWa" href="#" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+          Enviar pelo WhatsApp</a>
+        <a class="btn btn-ghost" id="sendMail" href="#">Enviar por e-mail</a>
+      </div>
+      <p class="form-note">Sua mensagem abre já preenchida no WhatsApp ou no seu e-mail. É só confirmar o envio.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <img src="assets/logo.png" alt="Salestec — Soluções em TI">
+      <nav><a href="#inicio">Início</a><a href="#solucoes">Soluções</a><a href="#historia">História</a><a href="#portfolio">Portfólio</a><a href="#contato">Contato</a></nav>
+    </div>
+    <p class="copy">© <span id="yr"></span> Salestec · Soluções em TI · www.salestec.info</p>
+  </div>
+</footer>
+
+<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+</a>
+
+<script>
+/* ======= CONFIGURAÇÃO: edite aqui ======= */
+const WHATSAPP = "5500000000000";        // DDI + DDD + número, só dígitos. Ex.: 5511987654321
+const EMAIL    = "contato@salestec.info";
+/* ======================================== */
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+const waBase = "https://wa.me/" + WHATSAPP;
+const waHello = waBase + "?text=" + encodeURIComponent("Olá, Salestec! Vim pelo site e gostaria de mais informações.");
+document.getElementById('waInfo').href = waHello;
+document.getElementById('waFloat').href = waHello;
+document.getElementById('mailInfo').href = "mailto:" + EMAIL;
+document.getElementById('mailText').textContent = EMAIL;
+
+// Formulário: monta a mensagem para WhatsApp / e-mail
+const f = id => document.getElementById(id).value.trim();
+function buildMsg(){
+  return "Olá, Salestec!\n\n" +
+    "Nome: " + (f('nome') || '-') + "\n" +
+    "Empresa: " + (f('empresa') || '-') + "\n" +
+    "Telefone: " + (f('tel') || '-') + "\n" +
+    "Interesse: " + f('servico') + "\n\n" + (f('msg') || '');
+}
+function updateLinks(){
+  const m = buildMsg();
+  document.getElementById('sendWa').href = waBase + "?text=" + encodeURIComponent(m);
+  document.getElementById('sendMail').href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Contato pelo site - " + f('servico')) + "&body=" + encodeURIComponent(m);
+}
+document.getElementById('form').addEventListener('input', updateLinks);
+document.getElementById('form').addEventListener('submit', e => e.preventDefault());
+updateLinks();
+
+// Header ao rolar + link ativo
+const header = document.getElementById('top');
+const links = [...document.querySelectorAll('.nav ul a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', scrollY > 20);
+  let cur = 0; secs.forEach((s,i) => { if (s.getBoundingClientRect().top < 140) cur = i; });
+  links.forEach((a,i) => a.classList.toggle('active', i === cur));
+}, {passive:true});
+links.forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
+
+// Animação de entrada
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Filtros do portfólio
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  document.querySelectorAll('.project').forEach(p => p.classList.toggle('hide', b.dataset.f !== 'all' && p.dataset.c !== b.dataset.f));
+}));
+
+// Rede animada no fundo (inspirada no logo)
+(() => {
+  const c = document.getElementById('net'), ctx = c.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, pts = [], dpr = Math.min(devicePixelRatio || 1, 2);
+  function init(){
+    W = c.offsetWidth; H = c.offsetHeight; c.width = W*dpr; c.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n = Math.round(Math.min(70, W*H/18000));
+    pts = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*2.2+1}));
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for (let i=0;i<pts.length;i++){
+      const p = pts[i];
+      if (!reduce){ p.x += p.vx; p.y += p.vy; if (p.x<0||p.x>W) p.vx*=-1; if (p.y<0||p.y>H) p.vy*=-1; }
+      for (let j=i+1;j<pts.length;j++){
+        const q = pts[j], d = Math.hypot(p.x-q.x, p.y-q.y);
+        if (d < 150){ ctx.strokeStyle = `rgba(53,150,232,${(1-d/150)*.35})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+      }
+      ctx.fillStyle = i%3 ? 'rgba(53,182,232,.85)' : 'rgba(91,79,214,.85)';
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  addEventListener('resize', init); init(); draw();
+})();
+</script>
+</body>
+</html>
